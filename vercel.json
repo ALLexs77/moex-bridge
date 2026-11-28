@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/iss/:path*",
+      "destination": "/api/iss/[...path]?path=:path*"
+    }
+  ]
+}
