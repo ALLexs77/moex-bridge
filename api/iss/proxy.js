@@ -1,9 +1,6 @@
 export default async function handler(req, res) {
-  const path = Array.isArray(req.query.path) ? req.query.path.join('/') : (req.query.path || '');
-  const url = new URL(req.url, `http://${req.headers.host}`);
-  url.searchParams.delete('path');
-  const query = url.searchParams.toString();
-  const targetUrl = `https://moex.com{path}${query ? '?' + query : ''}`;
+  const targetPath = req.url.replace(/^\/api\/iss\/proxy/, '').replace(/^\/iss/, '');
+  const targetUrl = `https://moex.com{targetPath}`;
 
   try {
     const response = await fetch(targetUrl, {
